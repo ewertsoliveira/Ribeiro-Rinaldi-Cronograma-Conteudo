@@ -65,15 +65,12 @@
       padding: 0;
     }
 
-    html, body {
+    html {
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       margin: 0;
       padding: 0;
-    }
-
-    html {
       scroll-behavior: initial;
       background-color: var(--rr-bg);
       color: var(--rr-text);
@@ -90,12 +87,13 @@
     }
 
     @media (min-width: 1025px) {
-      /* 1. Aplica escala global de 75% no desktop (como desejado pelo usuário em zoom 75%) */
+      /* 1. Aplica escala global de 75% no desktop */
       html {
         zoom: 0.75;
+        overflow-x: hidden; /* Corta o overflow horizontal do pin-spacer (2048px) que inflava o scrollHeight */
       }
-      /* 2. Compensa a redução do zoom nos elementos fixados (ScrollTrigger pin e Film Grain) 
-            para que cubram 100% da largura e altura física da tela e evitem barras pretas/vazias */
+      /* 2. Compensa a redução do zoom nos elementos fixados (ScrollTrigger pin e Film Grain)
+            para que cubram 100% da largura e altura física da tela */
       .film-grain,
       .pin-spacer,
       #heroPinArea,
@@ -1695,7 +1693,7 @@
       border-color: var(--rr-orange);
     }
 
-    .credential-badge--auditor {
+    .credential-badge--servidor {
       background: rgba(255, 255, 255, 0.12);
       color: #F7F1E8;
     }
@@ -2295,6 +2293,7 @@
       background: var(--rr-bg);
       position: relative;
       z-index: 10;
+      overflow: hidden;
     }
 
     /* Seção CTA Final - Opção 1: Cobre Queimado Imperial & Gabarito Óptico */
@@ -2339,6 +2338,7 @@
       z-index: 1 !important;
       opacity: 0.22;
       color: #E2DBD2;
+      overflow: hidden;
     }
 
     .eyebrow-pill,
@@ -2504,18 +2504,6 @@
   <!-- Film Grain global -->
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- Símbolo Grafismo Decorativo sangrando no canto -->
-  <svg class="brand-watermark" viewBox="0 0 120 120" aria-hidden="true">
-    <defs>
-      <linearGradient id="rrGradWatermark" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#FF5E1A"/>
-        <stop offset="1" stop-color="#F0247C"/>
-      </linearGradient>
-    </defs>
-    <polyline points="20,66 48,96 104,24" fill="none" stroke="url(#rrGradWatermark)"
-      stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-
   <!-- Top Navigation -->
   <header class="navbar">
     <a href="#" class="brand-logo" aria-label="Ribeiro Rinaldi Advocacia">
@@ -2546,6 +2534,18 @@
 
     <!-- Efeito difuso de brilho laranja no canto da página -->
     <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+    <!-- Símbolo Grafismo Decorativo sangrando no canto do Hero -->
+    <svg class="brand-watermark" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="rrGradWatermark" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#FF5E1A"/>
+          <stop offset="1" stop-color="#F0247C"/>
+        </linearGradient>
+      </defs>
+      <polyline points="20,66 48,96 104,24" fill="none" stroke="url(#rrGradWatermark)"
+        stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
 
     <!-- Conteúdo Hero flutuando sobre o Background -->
     <section class="hero-container">
@@ -2967,7 +2967,7 @@
               O seu recurso nas mãos de quem já passou na prova e conhece os bastidores.
             </h2>
             <p class="about-desc">
-              A maioria dos advogados conhece apenas a teoria jurídica dos livros. O <strong>Paulo Rinaldi</strong> vivenciou a maratona de estudos e a aprovação em concursos de alta exigência como <strong>Advogado e Auditor do Estado de Santa Catarina</strong> — e hoje alia esse conhecimento dos bastidores da Administração Pública à advocacia estratégica de alta performance.
+              A maioria dos advogados conhece apenas a teoria jurídica dos livros. O <strong>Paulo Rinaldi</strong> vivenciou a maratona de estudos e a aprovação em concursos de alta exigência como <strong>Advogado e Servidor Público</strong> — e hoje alia esse conhecimento dos bastidores da Administração Pública à advocacia estratégica de alta performance.
             </p>
             <p class="about-desc">
               Sabemos exatamente como as bancas examinadoras raciocinam, onde erram e quais são as vulnerabilidades nos espelhos de correção e laudos eliminatórios. <strong>Sua defesa não é tratada com teses genéricas, mas com precisão técnica e vivência real.</strong>
@@ -2975,7 +2975,7 @@
             <div class="monumental-badge-row">
               <span class="credential-badge credential-badge--name">Paulo Rinaldi</span>
               <span class="credential-badge credential-badge--oab">OAB/SC 78.309</span>
-              <span class="credential-badge credential-badge--auditor">Servidor Público</span>
+              <span class="credential-badge credential-badge--servidor">Servidor Público</span>
               <span class="credential-badge" style="background: rgba(255, 94, 26, 0.2); color: var(--rr-orange); border: 1px solid var(--rr-orange);">⚡ Atuação Nacional (CNJ)</span>
             </div>
           </div>
@@ -3045,7 +3045,7 @@
             </div>
 
             <p class="about-desc">
-              A maioria dos advogados conhece apenas a teoria jurídica dos livros. O <strong>Paulo Rinaldi</strong> vivenciou a maratona de estudos e a aprovação em concursos de alta exigência como <strong>Advogado e Auditor do Estado de Santa Catarina</strong> — e hoje alia esse conhecimento dos bastidores da Administração Pública à advocacia estratégica de alta performance.
+              A maioria dos advogados conhece apenas a teoria jurídica dos livros. O <strong>Paulo Rinaldi</strong> vivenciou a maratona de estudos e a aprovação em concursos de alta exigência como <strong>Advogado e Servidor Público</strong> — e hoje alia esse conhecimento dos bastidores da Administração Pública à advocacia estratégica de alta performance.
             </p>
             <p class="about-desc">
               Sabemos exatamente como as bancas examinadoras raciocinam, onde erram e quais são as vulnerabilidades nos espelhos de correção e laudos eliminatórios. <strong>Sua defesa não é tratada com teses genéricas, mas com precisão técnica e vivência real.</strong>
@@ -3053,7 +3053,7 @@
             <div class="monumental-badge-row">
               <span class="credential-badge credential-badge--name">Paulo Rinaldi</span>
               <span class="credential-badge credential-badge--oab">OAB/SC 78.309</span>
-              <span class="credential-badge credential-badge--auditor">Servidor Público</span>
+              <span class="credential-badge credential-badge--servidor">Servidor Público</span>
             </div>
           </div>
         </div>
@@ -3571,9 +3571,9 @@
 
       // Configuração essencial para garantir que o Mobile não dê saltos (jump) de layout ao transicionar entre seções pinadas
       ScrollTrigger.config({ ignoreMobileResize: true });
-      if (window.innerWidth >= 1025) {
-        ScrollTrigger.normalizeScroll(true);
-      }
+      // if (window.innerWidth >= 1025) {
+      //   ScrollTrigger.normalizeScroll(true);
+      // }
 
       /* --------------------------------------------------------------------------
          A. LENIS SMOOTH SCROLL (Sensação Amanteigada no Desktop & Scroll Nativo Puro no Celular)
@@ -3588,6 +3588,7 @@
       });
 
       lenis.on('scroll', ScrollTrigger.update);
+      ScrollTrigger.addEventListener('refresh', () => lenis.resize());
 
       gsap.ticker.add((time) => {
         lenis.raf(time * 1000);
@@ -3827,6 +3828,12 @@
             header.setAttribute('aria-expanded', 'true');
             content.style.maxHeight = content.scrollHeight + 'px';
           }
+
+          // Notifica ScrollTrigger e Lenis quando a transição do acordeão conclui
+          setTimeout(() => {
+            ScrollTrigger.refresh();
+            if (typeof lenis !== 'undefined') lenis.resize();
+          }, 460);
         });
       });
 
@@ -3901,6 +3908,12 @@
               const wasActive = panel.classList.contains('active');
               accordionPanels.forEach(p => p.classList.remove('active'));
               if (!wasActive) panel.classList.add('active');
+
+              // Notifica ScrollTrigger e Lenis quando a transição do painel conclui
+              setTimeout(() => {
+                ScrollTrigger.refresh();
+                if (typeof lenis !== 'undefined') lenis.resize();
+              }, 460);
             }
           });
         });
@@ -3969,8 +3982,7 @@
 
         journeySteps.forEach(step => journeyObserver.observe(step));
       }
-    })();
-  </script>
-
+      })();
+    </script>
 </body>
 </html>
